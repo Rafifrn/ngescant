@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f8f3f3"><title>NgesCan't?? — Pemindai dokumen</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<header class="wrap bar"><a class="brand" href="#" aria-label="NgesCan't??, halaman utama"><i class="logo" aria-hidden="true"></i>NgesCan't??</a><span class="local"><i></i>Diproses di perangkatmu</span></header>
+<main class="wrap">
+<section class="hero"><h1>Pindai dokumen<span>.</span></h1><p class="intro">Luruskan foto kertas yang miring menjadi tampilan dari depan.</p>
+<div class="sources"><button id="upload" class="primary"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4m0 0-5 5m5-5 5 5M4 20h16"/></svg>Unggah foto</button><button id="camera" class="ghost"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>Buka kamera</button></div></section>
+<input type="file" id="file" accept="image/*" hidden><input type="file" id="native" accept="image/*" capture="environment" hidden>
+<div class="grid">
+<section class="card"><div class="cardhead"><h2><span class="step">1</span>Foto asli</h2><span id="srcSize" class="meta"></span></div>
+<div id="inputStage" class="stage original"><p id="placeholder">Unggah foto atau buka kamera untuk mulai.</p><div id="frame" hidden><canvas id="src" aria-label="Foto dokumen asli"></canvas><svg id="overlay" viewBox="0 0 1 1" preserveAspectRatio="none" aria-hidden="true"><polygon id="polygon" vector-effect="non-scaling-stroke"/></svg><div id="handles"></div></div><canvas id="lens" width="200" height="200" hidden aria-label="Pembesaran sudut aktif"></canvas>
+<div class="inputZoom"><button id="scaleDown" aria-label="Perkecil foto">−</button><output id="scaleReadout">1×</output><button id="scaleUp" aria-label="Perbesar foto">+</button><button id="scaleReset" class="fit" aria-label="Pas di layar">Pas</button></div></div>
+<div class="foot"><p class="hint">Seret titik 1–4 ke sudut kertas. Cubit atau tekan + untuk memperbesar.</p>
+<div class="controls"><label class="field">Orientasi<select id="orient"><option value="p">Vertikal</option><option value="l">Horizontal</option></select></label><button id="reset" class="linkbtn">Atur ulang titik</button></div>
+<button id="scan" class="primary wide">Luruskan dokumen<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-5-5 5 5-5 5"/></svg></button></div>
+</section>
+<section class="card"><div class="cardhead"><h2><span class="step">2</span>Hasil pindai</h2><button id="zoom" class="chip" disabled>Perbesar</button></div>
+<div class="stage result"><canvas id="dst" hidden aria-label="Pratinjau dokumen yang sudah diluruskan"></canvas><div id="empty">Hasil akan tampil di sini.</div></div>
+<div class="foot"><div class="resultline"><strong id="resultName">Dokumen</strong><p id="status" role="status" aria-live="polite">Belum ada foto.</p></div><a id="openExport" class="exportlink" hidden target="_blank" rel="noopener"></a><div class="exports"><button id="png" class="ghost" disabled>Unduh PNG</button><button id="pdf" class="primary" disabled>Unduh PDF</button></div></div></section></div>
+<details class="learn"><summary>Cara kerja koreksi perspektif</summary><p>Aplikasi mencari tepi kertas secara otomatis (Sobel, ambang Otsu, dan convex hull pada citra kecil), lalu menyempurnakan setiap sisi pada resolusi penuh dengan pencocokan garis. Titik 1–4 mengikuti sudut kiri atas, kanan atas, kanan bawah, lalu kiri bawah; titik yang bersilangan dirapikan otomatis. Ukuran hasil mengikuti kotak empat titik: rasio lebar dan tinggi diperkirakan dari geometri kamera (titik hilang), lalu homografi memetakan bidang kertas ke persegi panjang berukuran itu. Untuk setiap piksel hasil, aplikasi mencari posisinya pada foto asli dan menghitung warnanya dengan interpolasi bilinear. Gunakan kertas datar dengan keempat sudut terlihat.</p></details>
+<p id="notice" role="alert" class="notice" hidden></p>
+</main>
+<dialog id="camdlg"><div class="dlghead"><h2>Kamera</h2><button id="closeCam" class="chip">Tutup</button></div><div class="viewfinder"><video id="video" autoplay muted playsinline></video><canvas id="camOverlay" aria-hidden="true"></canvas><span id="detectStatus" role="status" hidden></span></div><p id="camMsg" role="status"></p><div class="diactions"><button id="flash" class="ghost" aria-pressed="false" disabled>Flash mati</button><button id="snap" class="primary" disabled>Ambil foto</button><button id="deviceCam" class="ghost">Kamera perangkat</button></div></dialog>
+<dialog id="zoomdlg"><div class="dlghead"><h2>Hasil pindai</h2><button id="closeZoom" class="chip">Tutup</button></div><div class="zoomscroll"><img id="zoomimg" alt="Hasil koreksi ukuran penuh"></div></dialog>
+<script defer src="engine.js"></script><script defer src="detection.js"></script><script defer src="editor.js"></script><script defer src="camera-guide.js"></script><script defer src="app.js"></script></body></html>
